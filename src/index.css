@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SmartHome Color System - Premium Sky Theme */
+    --background: 210 60% 98%; /* #F5FAFF */
+    --foreground: 217 34% 18%; /* #1E2C3A */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 217 34% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 34% 18%;
+    --primary: 205 95% 60%; /* #4FA8FF */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 70% 95%; /* #E8F3FF */
+    --secondary-foreground: 217 34% 18%;
+    --muted: 210 35% 92%; /* #E5EEF7 */
+    --muted-foreground: 216 18% 42%; /* #5B6C82 */
+    --accent: 205 95% 60%;
+    --accent-foreground: 217 34% 18%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 30% 86%; /* #D7E6F7 */
+    --input: 210 40% 94%;
+    --ring: 205 95% 60%;
+    --radius: 0.875rem;
+    
+    /* Custom properties */
+    --smarthome-dark: #F5FAFF;
+    --smarthome-charcoal: #FFFFFF;
+    --smarthome-accent: #4FA8FF;
+    --smarthome-text: #1E2C3A;
+    --smarthome-text-secondary: #5B6C82;
+    --smarthome-border: rgba(20, 42, 66, 0.12);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    background-color: var(--smarthome-dark);
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, rgba(79, 168, 255, 0.18), transparent 55%),
+      radial-gradient(900px 500px at 90% 0%, rgba(125, 205, 255, 0.14), transparent 55%),
+      linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 45%, #F1F7FF 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Glass morphism card effect — no backdrop-filter for perf */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(20, 42, 66, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(15, 42, 71, 0.08);
+  }
+  
+  /* Primary button style */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: linear-gradient(135deg, #4FA8FF 0%, #7BC4FF 100%);
+    color: white;
+    border: 1px solid rgba(79, 168, 255, 0.2);
+    box-shadow: 0 12px 30px rgba(79, 168, 255, 0.28);
+    transition-timing-function: var(--ease-smooth);
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 45px rgba(79, 168, 255, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  /* Secondary button style */
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--smarthome-text);
+    border: 1px solid rgba(20, 42, 66, 0.12);
+    box-shadow: 0 8px 20px rgba(15, 42, 71, 0.06);
+    transition-timing-function: var(--ease-smooth);
+  }
+  
+  .btn-secondary:hover {
+    background: rgba(232, 244, 255, 0.92);
+    border-color: rgba(79, 168, 255, 0.25);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 30px rgba(15, 42, 71, 0.1);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0);
+  }
+  
+  /* Vignette overlay */
+  .vignette {
+    position: relative;
+  }
+  
+  .vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(15, 42, 71, 0.18) 100%);
+    pointer-events: none;
+  }
+  
+  /* Noise texture overlay — lightweight version */
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.02;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAElBMVEUAAAAAAAAAAAAAAAAAAAAAAADgKxmiAAAABnRSTlMFCA0RFRkMBwEbAAAASklEQVQ4y2MYBaNgGAMWCgwMrKoMDGxqDAzsqgwMHKoMDJyqDAxcqgwQ4KrKwMCtCgceqgwMnqoMDF6qDAzeqgwMPqoMDL6DPVEAACxCCxv/pMhDAAAAAElFTkSuQmCC");
+    background-repeat: repeat;
+    background-size: 48px 48px;
+  }
+  
+  /* Section pinned base */
+  .section-pinned {
+    @apply w-screen h-screen relative overflow-hidden;
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, #1E2C3A 0%, #4FA8FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Accent glow */
+  .accent-glow {
+    box-shadow: 0 0 40px rgba(79, 168, 255, 0.3);
+  }
+  
+  /* Link underline animation */
+  .link-underline {
+    position: relative;
+  }
+  
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--smarthome-accent);
+    transition: width 0.35s var(--ease-smooth);
+  }
+  
+  .link-underline:hover::after {
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .tracking-tight {
+    letter-spacing: -0.025em;
+  }
+  
+  .tracking-tighter {
+    letter-spacing: -0.05em;
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
